@@ -1,0 +1,1120 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+@import 'leaflet/dist/leaflet.css';
+@import url('react-toastify/dist/ReactToastify.css');
+
+/* ============================================================
+   SMART TRANSIT — Transportation-Themed White Design System
+   ============================================================ */
+
+:root {
+  /* Core Palette — Clean Transit White */
+  --bg-main: #F0F4F8;
+  --bg-surface: rgba(255, 255, 255, 0.85);
+  --bg-card: rgba(255, 255, 255, 0.95);
+  --text-main: #1A2340;
+  --text-muted: #6B7A99;
+  --text-light: #94A3B8;
+
+  /* Transit Brand Colors */
+  --transit-blue: #005BBB;       /* Deep transit blue */
+  --transit-blue-mid: #0077E6;
+  --transit-blue-light: #3B9EFF;
+  --transit-orange: #F97316;     /* Route accent */
+  --transit-teal: #0EA5E9;       /* Live / active */
+  --transit-green: #10B981;      /* On-time / success */
+  --transit-amber: #F59E0B;      /* Warning */
+  --transit-red: #EF4444;        /* Alert / danger */
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(135deg, #005BBB 0%, #0077E6 60%, #0EA5E9 100%);
+  --gradient-hero: linear-gradient(135deg, #003F8A 0%, #005BBB 40%, #0077E6 100%);
+  --gradient-card: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(240,244,248,0.8) 100%);
+  --gradient-orange: linear-gradient(135deg, #F97316, #FB923C);
+  --gradient-success: linear-gradient(135deg, #10B981, #059669);
+
+  /* Shadows — crisp white style */
+  --shadow-sm: 0 1px 3px rgba(0, 91, 187, 0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0, 91, 187, 0.12), 0 2px 6px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 40px rgba(0, 91, 187, 0.15), 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-xl: 0 20px 60px rgba(0, 91, 187, 0.2), 0 8px 24px rgba(0,0,0,0.1);
+  --shadow-glow: 0 0 0 3px rgba(0, 119, 230, 0.2);
+
+  /* Borders */
+  --border-light: 1px solid rgba(0, 91, 187, 0.1);
+  --border-mid: 1px solid rgba(0, 91, 187, 0.2);
+  --border-strong: 1px solid rgba(0, 91, 187, 0.35);
+
+  /* Transitions */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fast: all 0.15s ease;
+
+  /* Layout */
+  --border-radius-sm: 8px;
+  --border-radius-md: 14px;
+  --border-radius-lg: 20px;
+  --border-radius-xl: 28px;
+
+  /* Accent shorthand for compatibility */
+  --accent-primary: var(--transit-blue-mid);
+  --accent-secondary: var(--transit-teal);
+  --accent-success: var(--transit-green);
+  --accent-warning: var(--transit-amber);
+  --accent-danger: var(--transit-red);
+
+  /* Glass effect adapted for white bg */
+  --glass-border: var(--border-light);
+  --glass-shadow: var(--shadow-md);
+  --glass-blur: blur(16px);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #E2E8F0; /* Slightly darker to make the centered app pop */
+  background-image:
+    radial-gradient(ellipse at 50% 50%, rgba(0, 91, 187, 0.05) 0%, transparent 100%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230077E6' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-attachment: fixed;
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+/* ============================================================
+   GLASS PANELS — White Glass (Light Mode)
+   ============================================================ */
+.glass-panel {
+  background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--border-light);
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--border-radius-xl);
+}
+
+.glass-card {
+  background: var(--bg-card);
+  border: var(--border-light);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-smooth);
+}
+
+.glass-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-xl);
+  border-color: rgba(0, 119, 230, 0.25);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--border-radius-md);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition-smooth);
+  outline: none;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: var(--transition-fast);
+  border-radius: inherit;
+}
+
+.btn:hover::after {
+  background: rgba(255,255,255,0.12);
+}
+
+.btn-primary {
+  background: var(--gradient-brand);
+  color: white;
+  box-shadow: 0 4px 16px rgba(0, 91, 187, 0.4);
+  border: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 91, 187, 0.5);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 91, 187, 0.3);
+}
+
+.btn-success {
+  background: var(--gradient-success);
+  color: white;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+}
+
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.5);
+}
+
+.btn-outline {
+  background: white;
+  color: var(--transit-blue);
+  border: 2px solid rgba(0, 91, 187, 0.2);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-outline:hover {
+  background: rgba(0, 91, 187, 0.05);
+  border-color: var(--transit-blue-mid);
+  box-shadow: var(--shadow-md);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ============================================================
+   INPUTS
+   ============================================================ */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.input-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.input-field {
+  background: white;
+  border: 2px solid rgba(0, 91, 187, 0.12);
+  border-radius: var(--border-radius-sm);
+  padding: 14px 18px;
+  color: var(--text-main);
+  font-size: 1rem;
+  font-weight: 500;
+  transition: var(--transition-smooth);
+  outline: none;
+  width: 100%;
+  box-shadow: var(--shadow-sm);
+  min-height: 52px;
+}
+
+.input-field:focus {
+  border-color: var(--transit-blue-mid);
+  box-shadow: var(--shadow-glow), var(--shadow-sm);
+  background: white;
+}
+
+.input-field::placeholder {
+  color: var(--text-light);
+  font-weight: 400;
+}
+
+select.input-field {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230077E6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1em;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+select.input-field option {
+  background: white;
+  color: var(--text-main);
+  font-size: 1rem;
+  padding: 12px;
+}
+
+/* ============================================================
+   LAYOUT UTILITIES
+   ============================================================ */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--bg-main); /* Restored original canvas */
+  position: relative;
+}
+
+.main-content {
+  flex: 1;
+  padding: 32px 40px;
+  width: 100%;
+  max-width: 1440px; /* Modern Desktop Width */
+  margin: 0 auto;
+  padding-bottom: 120px;
+}
+
+/* ============================================================
+   TOP NAV — Transit Station Bar
+   ============================================================ */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 70px;
+  background: var(--gradient-hero);
+  box-shadow: 0 4px 24px rgba(0, 63, 138, 0.35);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.top-nav-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Animated route stripe on nav bottom */
+.top-nav::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    var(--transit-orange) 0%,
+    var(--transit-teal) 33%,
+    var(--transit-green) 66%,
+    var(--transit-orange) 100%);
+  background-size: 200% 100%;
+  animation: routeStripe 4s linear infinite;
+}
+
+@keyframes routeStripe {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: white;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.brand svg {
+  color: white !important;
+  filter: drop-shadow(0 2px 6px rgba(255,255,255,0.3));
+}
+
+.brand span {
+  background: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  -webkit-text-fill-color: white;
+  color: white;
+}
+
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: white;
+  backdrop-filter: blur(4px);
+}
+
+/* ============================================================
+   AUTH PAGE — Transit Ticket Window Style
+   ============================================================ */
+.auth-page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-hero);
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+}
+
+/* Decorative road lines background */
+.auth-page-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px);
+  pointer-events: none;
+}
+
+.auth-page-wrapper::after {
+  content: '🚌';
+  position: absolute;
+  font-size: 220px;
+  opacity: 0.04;
+  right: -20px;
+  bottom: -30px;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.auth-card {
+  background: white;
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-xl);
+  padding: 44px 40px;
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  z-index: 1;
+  animation: slideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Ticket perforation strip at top of auth card */
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--gradient-brand);
+  border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0;
+}
+
+.auth-logo-ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  box-shadow: 0 8px 24px rgba(0, 91, 187, 0.4);
+  animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.auth-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-main);
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.auth-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+/* Auth tab switcher */
+.auth-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  background: #F0F4F8;
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 9px 8px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  background: transparent;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
+.auth-tab.active {
+  background: var(--gradient-brand);
+  color: white;
+  box-shadow: 0 2px 10px rgba(0, 91, 187, 0.35);
+}
+
+.auth-tab:hover:not(.active) {
+  background: rgba(0, 91, 187, 0.07);
+  color: var(--transit-blue);
+}
+
+/* ============================================================
+   STAT / METRIC CARDS
+   ============================================================ */
+.stat-card {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: 20px 24px;
+  border: var(--border-light);
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--gradient-brand);
+  border-radius: 0 2px 2px 0;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-xl);
+}
+
+/* ============================================================
+   ROUTE / SECTION INDICATORS
+   ============================================================ */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.section-header::before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 24px;
+  background: var(--gradient-brand);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.45s ease-out forwards;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    box-shadow: 0 0 0 0 rgba(0, 119, 230, 0.6);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(0, 119, 230, 0);
+  }
+  100% {
+    transform: scale(0.8);
+    box-shadow: 0 0 0 0 rgba(0, 119, 230, 0);
+  }
+}
+
+.live-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--transit-blue-light);
+  animation: pulse-ring 2s infinite;
+}
+
+.live-indicator.success {
+  background: var(--accent-success);
+  animation-name: pulse-ring-success;
+}
+
+@keyframes pulse-ring-success {
+  0% {
+    transform: scale(0.8);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+  100% {
+    transform: scale(0.8);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+/* ============================================================
+   BUS LOADER
+   ============================================================ */
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  gap: 20px;
+  color: var(--text-muted);
+}
+
+.bus-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.bus-loader-road {
+  width: 200px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(0,91,187,0.1);
+  overflow: hidden;
+  position: relative;
+}
+
+.bus-loader-road::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 60%;
+  height: 100%;
+  background: var(--gradient-brand);
+  border-radius: 3px;
+  animation: busRoad 1.4s ease-in-out infinite;
+}
+
+@keyframes busRoad {
+  0% { left: -60%; }
+  100% { left: 110%; }
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(0, 91, 187, 0.12);
+  border-left-color: var(--transit-blue-mid);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   MAP CONTAINER
+   ============================================================ */
+.map-container {
+  height: 400px;
+  width: 100%;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  border: var(--border-light);
+  box-shadow: var(--shadow-lg);
+  z-index: 10;
+}
+
+.leaflet-container {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.leaflet-tile-pane {
+  filter: brightness(1.05) saturate(0.9);
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: var(--shadow-md) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+  background: white !important;
+  color: var(--transit-blue-mid) !important;
+  border: var(--border-light) !important;
+  font-weight: 700;
+  font-size: 16px !important;
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  transition: var(--transition-fast);
+}
+
+.leaflet-control-zoom-in:hover,
+.leaflet-control-zoom-out:hover {
+  background: rgba(0, 119, 230, 0.08) !important;
+  color: var(--transit-blue) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255,255,255,0.85) !important;
+  color: var(--text-light) !important;
+  font-size: 9px;
+  backdrop-filter: blur(4px);
+  border-radius: 6px 0 0 0 !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--transit-blue-mid) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: white;
+  color: var(--text-main);
+  border: var(--border-light);
+  box-shadow: var(--shadow-lg);
+}
+
+.bus-marker-icon {
+  background: none;
+  border: none;
+}
+
+/* ============================================================
+   STATUS BADGES
+   ============================================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.badge-blue {
+  background: rgba(0, 119, 230, 0.1);
+  color: var(--transit-blue-mid);
+  border: 1px solid rgba(0, 119, 230, 0.25);
+}
+
+.badge-green {
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.badge-yellow {
+  background: rgba(245, 158, 11, 0.1);
+  color: #D97706;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.badge-red {
+  background: rgba(239, 68, 68, 0.1);
+  color: #DC2626;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+/* ============================================================
+   QR CODE WRAPPER
+   ============================================================ */
+.qr-wrapper {
+  background: white;
+  padding: 20px;
+  border-radius: var(--border-radius-md);
+  display: inline-block;
+  box-shadow: var(--shadow-lg);
+  margin: 16px 0;
+  border: var(--border-light);
+}
+
+/* ============================================================
+   GRID LAYOUTS
+   ============================================================ */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+/* ============================================================
+   UTILITY CLASSES (unchanged for compatibility)
+   ============================================================ */
+.text-center { text-align: center; }
+.flex { display: flex; }
+.flex-1 { flex: 1; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 8px; }
+.gap-4 { gap: 16px; }
+.mt-2 { margin-top: 8px; }
+.mt-4 { margin-top: 16px; }
+.mt-6 { margin-top: 24px; }
+.mt-8 { margin-top: 32px; }
+.mb-2 { margin-bottom: 8px; }
+.mb-4 { margin-bottom: 16px; }
+.mb-6 { margin-bottom: 24px; }
+.mb-8 { margin-bottom: 32px; }
+.p-2 { padding: 8px; }
+.p-4 { padding: 16px; }
+.p-6 { padding: 24px; }
+.py-3 { padding-top: 12px; padding-bottom: 12px; }
+.pl-10 { padding-left: 40px !important; }
+.left-3 { left: 12px; }
+.top-4 { top: 16px; }
+.w-full { width: 100%; }
+.text-muted { color: var(--text-muted); }
+.text-xs { font-size: 0.75rem; }
+.text-sm { font-size: 0.875rem; }
+.text-md { font-size: 1rem; }
+.text-lg { font-size: 1.125rem; }
+.text-xl { font-size: 1.25rem; }
+.text-2xl { font-size: 1.5rem; }
+.text-3xl { font-size: 2rem; }
+.font-bold { font-weight: 700; }
+.relative { position: relative; }
+.absolute { position: absolute; }
+.tracking-\[0\.5em\] { letter-spacing: 0.5em; }
+
+/* ============================================================
+   SCROLLBAR — White Transit Style
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 91, 187, 0.04);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 91, 187, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 91, 187, 0.35);
+}
+
+/* ============================================================
+   TRANSIT BOARDING CARD (shared decorative utility)
+   ============================================================ */
+.transit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--gradient-brand);
+  color: white;
+  box-shadow: 0 2px 8px rgba(0,91,187,0.3);
+}
+
+/* ============================================================
+   TOAST OVERRIDES (light theme)
+   ============================================================ */
+.Toastify__toast {
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-lg) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 500 !important;
+  border: var(--border-light) !important;
+}
+
+.Toastify__toast--success {
+  background: white !important;
+  color: #065F46 !important;
+  border-left: 4px solid var(--transit-green) !important;
+}
+
+.Toastify__toast--error {
+  background: white !important;
+  color: #991B1B !important;
+  border-left: 4px solid var(--transit-red) !important;
+}
+
+.Toastify__toast--info {
+  background: white !important;
+  color: var(--transit-blue) !important;
+  border-left: 4px solid var(--transit-blue-mid) !important;
+}
+
+.Toastify__toast--warning {
+  background: white !important;
+  color: #92400E !important;
+  border-left: 4px solid var(--transit-amber) !important;
+}
+
+.Toastify__progress-bar--success { background: var(--transit-green) !important; }
+.Toastify__progress-bar--error { background: var(--transit-red) !important; }
+.Toastify__progress-bar--info { background: var(--transit-blue-mid) !important; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+  .top-nav {
+    padding: 0 16px;
+  }
+  .main-content {
+    padding: 16px;
+    padding-bottom: 100px;
+  }
+  .auth-card {
+    padding: 32px 24px;
+  }
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   HIDDEN MOBILE HELPER
+   ============================================================ */
+@media (max-width: 480px) {
+  .hidden-mobile { display: none; }
+}
+
+/* ============================================================ 
+   GRID & LAYOUT UTILITIES (Non-Tailwind)
+   ============================================================ */
+.grid { display: grid; }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-5 { gap: 1.25rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-8 { gap: 2.5rem; }
+.w-full { width: 100%; }
+.mt-8 { margin-top: 2rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mb-8 { margin-bottom: 2rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+
+@media (min-width: 768px) {
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .md\:flex-row { flex-direction: row; }
+  .md\:items-end { align-items: flex-end; }
+}
+@media (min-width: 1024px) {
+  .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* ============================================================ 
+   FLOATING OVERLAY CONTROLS (Top Right)
+   ============================================================ */
+.nav-interaction-panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@keyframes slidePanelIn {
+  from { transform: translateX(60px) scale(0.9); opacity: 0; }
+  to { transform: translateX(0) scale(1); opacity: 1; }
+}
+
+.role-badge-glass {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  border-radius: 10px;
+  border: 1px solid;
+  color: white;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  user-select: none;
+  backdrop-filter: blur(10px);
+}
+
+.role-text-desktop {
+  opacity: 0.95;
+}
+
+.nav-username-desktop {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 6px 14px;
+  border-radius: 8px;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.emoji-pulse {
+  font-size: 1.2rem;
+  animation: emojiFloat 2s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes emojiFloat {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-3px) scale(1.15); }
+}
+
+.logout-btn-premium {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: white;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.logout-btn-premium:hover {
+  background: rgba(239, 68, 68, 0.55);
+  border-color: rgba(239, 68, 68, 0.7);
+  box-shadow: 0 0 25px rgba(239, 68, 68, 0.4);
+  transform: translateY(-2px);
+}
+
+.logout-btn-premium:active {
+  transform: translateY(0);
+}
+
+/* ============================================================
+   EXTRA UTILITIES FOR CONDUCTOR MODE
+   ============================================================ */
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 91, 187, 0.2);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 91, 187, 0.4);
+}
